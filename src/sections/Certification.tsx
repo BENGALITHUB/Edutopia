@@ -85,7 +85,7 @@ export function Certification() {
             />
             <span
               aria-hidden="true"
-              className="absolute inset-x-6 inset-y-3 rotate-2 rounded-[28px] bg-[#C9A45C]/20"
+              className="absolute inset-x-6 inset-y-3 rotate-2 rounded-[28px] bg-[#F5B50A]/20"
             />
 
             <Tilt max={7} className="relative">
@@ -94,7 +94,7 @@ export function Certification() {
                 aria-label="Sample Edutopia certificate of completion with emerald and champagne-gold border styling."
                 className="grain relative -rotate-1 overflow-hidden rounded-[26px] bg-[#FCFAF5] p-3 shadow-[var(--shadow-float)] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] hover:rotate-0 border border-warm-grey"
               >
-                <div className="relative rounded-[18px] border-[2px] border-[#C9A45C]/80 px-6 py-9 text-center sm:px-10 sm:py-12 bg-white">
+                <div className="relative rounded-[18px] border-[2px] border-[#F5B50A]/80 px-6 py-9 text-center sm:px-10 sm:py-12 bg-white">
                   {/* Inner Emerald & Gold Filigree Frame */}
                   <span
                     aria-hidden="true"
@@ -124,7 +124,7 @@ export function Certification() {
                   {/* Ribbon Divider */}
                   <span
                     aria-hidden="true"
-                    className="mx-auto mt-5 block h-[2.5px] w-28 rounded bg-gradient-to-r from-[#C9A45C] via-emerald to-[#C9A45C]"
+                    className="mx-auto mt-5 block h-[2.5px] w-28 rounded bg-gradient-to-r from-[#F5B50A] via-emerald to-[#F5B50A]"
                   />
 
                   {/* Verification statement */}
@@ -144,7 +144,7 @@ export function Certification() {
 
                     {/* Champagne Gold Medallion */}
                     <span
-                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[conic-gradient(from_0deg,#C9A45C,#F3E2B6,#C9A45C,#F3E2B6,#C9A45C)] p-[3.5px] shadow-md"
+                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[conic-gradient(from_0deg,#F5B50A,#F3E2B6,#F5B50A,#F3E2B6,#F5B50A)] p-[3.5px] shadow-md"
                       aria-hidden="true"
                     >
                       <span className="flex h-full w-full items-center justify-center rounded-full bg-white text-emerald">

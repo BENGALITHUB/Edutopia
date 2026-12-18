@@ -93,7 +93,7 @@ export function Journey() {
                       aria-hidden="true"
                       className={`relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] font-display text-[1.05rem] font-bold transition-all duration-500 ${
                         on
-                          ? 'scale-100 border-emerald bg-emerald text-white shadow-[0_10px_24px_-8px_rgb(8_127_91/0.6)]'
+                          ? 'scale-100 border-emerald bg-emerald text-white shadow-[0_10px_24px_-8px_rgb(109_40_169/0.6)]'
                           : 'scale-90 border-warm-grey bg-white text-slate'
                       }`}
                     >

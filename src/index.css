@@ -1,38 +1,45 @@
 @import 'tailwindcss';
 
 @theme {
-  /* ── BRAND PALETTE: Emerald × Tangerine × Lime (STRICTLY NO PURPLE/BLUE) ── */
-  --color-emerald: #087F5B;
-  --color-forest: #075E45;
-  --color-forest-deep: #054734;
-  --color-tangerine: #FF8A3D;
-  --color-tangerine-hover: #F27827;
-  --color-lime: #D9F269;
-  --color-lime-deep: #44590B;
-  --color-mint: #E8F7EE;
-  --color-mint-light: #F2FBF6;
-  --color-ivory: #FCFAF5;
-  --color-ivory-light: #FFFCF7;
-  --color-charcoal: #202820;
-  --color-charcoal-light: #2A332A;
-  --color-slate: #626A63;
-  --color-warm-grey: #E5E9E2;
-  --color-warm-grey-light: #F0F3ED;
-  --color-gold: #C9A45C;
+  /* ── BRAND PALETTE: Royal Purple × Metallic Gold × Plum-Black (logo-matched, luxurious) ──
+     Token NAMES kept for stability; VALUES remapped. "emerald" = primary purple,
+     "tangerine" = gold CTA, "lime" = bright gold accent, "mint" = soft lavender tint. */
+  --color-emerald: #6D28A9;
+  --color-forest: #4C1A78;
+  --color-forest-deep: #351152;
+  --color-tangerine: #F5B50A;
+  --color-tangerine-hover: #DD9F03;
+  --color-lime: #FFD24A;
+  --color-lime-deep: #7A5E12;
+  --color-mint: #F1E8FA;
+  --color-mint-light: #F8F3FD;
+  --color-ivory: #FBF7F2;
+  --color-ivory-light: #FFFDF9;
+  --color-charcoal: #1A1322;
+  --color-charcoal-light: #2B2036;
+  --color-slate: #574F60;
+  --color-warm-grey: #E8E3EF;
+  --color-warm-grey-light: #F2EEF8;
+  --color-gold: #F5B50A;
 
   /* Aliases for semantic layout */
-  --color-ink: #202820;
-  --color-mute: #626A63;
-  --color-line: #E5E9E2;
-  --color-warm: #FCFAF5;
+  --color-ink: #1A1322;
+  --color-mute: #574F60;
+  --color-line: #E8E3EF;
+  --color-warm: #FBF7F2;
+
+  /* ── VIBRANT ACCENTS (luxury punch) ── */
+  --color-emerald-vivid: #8B30B5;
+  --color-lime-bright: #FFCE2E;
+  --color-coral: #FFB300;
 
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --shadow-card: 0 1px 3px rgb(32 40 32 / 0.05), 0 16px 36px -18px rgb(8 127 91 / 0.12);
-  --shadow-float: 0 4px 12px rgb(32 40 32 / 0.06), 0 28px 56px -24px rgb(8 127 91 / 0.22);
-  --shadow-tangerine: 0 14px 30px -14px rgb(255 138 61 / 0.65);
-  --shadow-emerald: 0 14px 30px -14px rgb(8 127 91 / 0.55);
+  --shadow-card: 0 1px 3px rgb(26 19 34 / 0.06), 0 16px 36px -18px rgb(109 40 169 / 0.16);
+  --shadow-float: 0 4px 12px rgb(26 19 34 / 0.07), 0 28px 56px -24px rgb(109 40 169 / 0.26);
+  --shadow-tangerine: 0 14px 30px -14px rgb(245 181 10 / 0.6);
+  --shadow-emerald: 0 14px 30px -14px rgb(109 40 169 / 0.5);
 
   --animate-marquee: marquee 36s linear infinite;
   --animate-marquee-vertical: marquee-up 28s linear infinite;
@@ -84,8 +91,9 @@
     background: #FFFFFF;
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.65;
+    font-size: 18.5px;
+    line-height: 1.72;
+    letter-spacing: -0.003em;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
@@ -99,7 +107,7 @@
     text-wrap: pretty;
   }
   section[id], div[id='pricing'] {
-    scroll-margin-top: 86px;
+    scroll-margin-top: 104px;
   }
   ::selection {
     background: var(--color-lime);
@@ -134,8 +142,8 @@
     align-items: center;
     gap: 0.6rem;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.82rem;
+    font-weight: 700;
+    font-size: 0.9rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-emerald);
@@ -176,7 +184,7 @@
   }
   .btn-emerald:hover {
     background: var(--color-forest);
-    box-shadow: 0 18px 36px -12px rgb(8 127 91 / 0.65);
+    box-shadow: 0 18px 36px -12px rgb(109 40 169 / 0.65);
   }
   .btn-tangerine {
     background: var(--color-tangerine);
@@ -185,7 +193,7 @@
   }
   .btn-tangerine:hover {
     background: var(--color-tangerine-hover);
-    box-shadow: 0 18px 36px -12px rgb(255 138 61 / 0.8);
+    box-shadow: 0 18px 36px -12px rgb(245 181 10 / 0.8);
   }
   .btn-charcoal {
     background: var(--color-charcoal);
@@ -214,8 +222,8 @@
   }
   .btn-sm {
     min-height: 44px;
-    padding: 0 1.2rem;
-    font-size: 0.92rem;
+    padding: 0 1.25rem;
+    font-size: 0.96rem;
   }
 
   .chip {
@@ -223,10 +231,18 @@
     align-items: center;
     gap: 0.4rem;
     border-radius: 999px;
-    padding: 0.35rem 0.85rem;
-    font-size: 0.82rem;
-    font-weight: 500;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 600;
     line-height: 1.3;
+  }
+
+  /* Vibrant gradient text for accent headings */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-emerald), var(--color-emerald-vivid) 45%, var(--color-tangerine));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .card {
@@ -292,7 +308,7 @@
     outline: none;
     border-color: var(--color-emerald);
     background: #FFFFFF;
-    box-shadow: 0 0 0 4px rgb(8 127 91 / 0.12);
+    box-shadow: 0 0 0 4px rgb(109 40 169 / 0.14);
   }
   .field[aria-invalid='true'] {
     border-color: #D9412F;

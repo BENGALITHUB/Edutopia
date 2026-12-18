@@ -96,9 +96,9 @@ export function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="grid-lines absolute inset-0 opacity-55 [mask-image:radial-gradient(ellipse_70%_60%_at_70%_30%,#000,transparent)]" />
         {/* Emerald Ambient */}
-        <div className="absolute -right-[10%] -top-[15%] h-[480px] w-[480px] sm:h-[580px] sm:w-[580px] animate-blob rounded-full bg-[radial-gradient(closest-side,rgb(8_127_91/0.14),transparent)]" />
+        <div className="absolute -right-[10%] -top-[15%] h-[480px] w-[480px] sm:h-[580px] sm:w-[580px] animate-blob rounded-full bg-[radial-gradient(closest-side,rgb(109_40_169/0.16),transparent)]" />
         {/* Tangerine Ambient */}
-        <div className="absolute -left-[12%] top-[35%] h-[420px] w-[420px] sm:h-[500px] sm:w-[500px] animate-blob rounded-full bg-[radial-gradient(closest-side,rgb(255_138_61/0.12),transparent)] [animation-delay:-7s]" />
+        <div className="absolute -left-[12%] top-[35%] h-[420px] w-[420px] sm:h-[500px] sm:w-[500px] animate-blob rounded-full bg-[radial-gradient(closest-side,rgb(245_181_10/0.16),transparent)] [animation-delay:-7s]" />
         {/* Lime Ambient */}
         <div className="absolute bottom-[-10%] right-[25%] h-[320px] w-[320px] sm:h-[400px] sm:w-[400px] animate-blob rounded-full bg-[radial-gradient(closest-side,rgb(217_242_105/0.18),transparent)] [animation-delay:-13s]" />
       </div>
@@ -202,7 +202,7 @@ export function Hero() {
             <Parallax mx={mx} my={my} depth={-36} className="absolute -left-[4%] top-[5%] z-0">
               <div
                 aria-hidden="true"
-                className="h-20 w-20 sm:h-28 sm:w-28 animate-floaty rounded-full bg-[radial-gradient(circle_at_30%_28%,#D9F269,#087F5B_65%,#054734)] shadow-[0_20px_40px_-16px_rgb(8_127_91/0.55)]"
+                className="h-20 w-20 sm:h-28 sm:w-28 animate-floaty rounded-full bg-[radial-gradient(circle_at_30%_28%,#FFD24A,#6D28A9_65%,#351152)] shadow-[0_20px_40px_-16px_rgb(109_40_169/0.55)]"
               />
             </Parallax>
 
@@ -210,7 +210,7 @@ export function Hero() {
             <Parallax mx={mx} my={my} depth={30} className="absolute -right-[2%] bottom-[22%] z-30">
               <div
                 aria-hidden="true"
-                className="h-14 w-14 sm:h-20 sm:w-20 animate-floaty-slow rounded-[18px] sm:rounded-[22px] bg-[linear-gradient(140deg,#FFB37A,#FF8A3D)] shadow-[0_18px_32px_-14px_rgb(255_138_61/0.7)] [transform:rotate(16deg)]"
+                className="h-14 w-14 sm:h-20 sm:w-20 animate-floaty-slow rounded-[18px] sm:rounded-[22px] bg-[linear-gradient(140deg,#FFDD6B,#F5B50A)] shadow-[0_18px_32px_-14px_rgb(245_181_10/0.7)] [transform:rotate(16deg)]"
               />
             </Parallax>
 
@@ -222,7 +222,7 @@ export function Hero() {
                   cy="60"
                   r="44"
                   fill="none"
-                  stroke="#D9F269"
+                  stroke="#FFD24A"
                   strokeWidth="11"
                   strokeDasharray="6 12"
                   strokeLinecap="round"

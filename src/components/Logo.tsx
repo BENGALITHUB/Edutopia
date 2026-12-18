@@ -1,4 +1,4 @@
-import logoImg from '../assets/edutopia-logo.jpg'
+import logoImg from '../assets/edutopia-logo.png'
 
 interface LogoProps {
   light?: boolean
@@ -8,73 +8,65 @@ interface LogoProps {
 }
 
 /**
- * Official Edutopia Kolkata Logo
- * Renders the authentic graduation cap + E tech emblem and wordmark.
+ * Edutopia Kolkata Logo — elongated horizontal lockup:
+ * cropped cap+E emblem + themed gradient wordmark + gold-accented tagline.
+ * The source PNG has a transparent background, so it merges onto any page colour.
  */
-export function Logo({
-  light = false,
-  size = 'md',
-  variant = 'horizontal',
-  className = '',
-}: LogoProps) {
+export function Logo({ size = 'md', variant = 'horizontal', className = '' }: LogoProps) {
   const isLarge = size === 'lg'
   const isSmall = size === 'sm'
 
+  // Full stacked artwork (rarely used)
   if (variant === 'full') {
     return (
-      <span className={`inline-flex items-center select-none ${className}`}>
+      <span className={`inline-flex select-none items-center ${className}`}>
         <img
           src={logoImg}
           alt="Edutopia Kolkata"
-          className={`${
-            isLarge ? 'h-20 sm:h-24' : isSmall ? 'h-12' : 'h-14 sm:h-16'
-          } w-auto object-contain mix-blend-multiply`}
+          className={`${isLarge ? 'h-20 sm:h-24' : isSmall ? 'h-12' : 'h-14 sm:h-16'} w-auto object-contain`}
         />
       </span>
     )
   }
+
+  const emblem = (
+    <span
+      className={`relative inline-block shrink-0 overflow-hidden ${
+        isLarge ? 'h-16 w-16 sm:h-20 sm:w-20' : isSmall ? 'h-10 w-10' : 'h-12 w-12 sm:h-14 sm:w-14'
+      }`}
+      aria-hidden="true"
+    >
+      {/* Scale from the top to reveal only the cap / E / book emblem, cropping the baked wordmark below. */}
+      <img
+        src={logoImg}
+        alt=""
+        className="h-full w-full origin-top scale-[1.62] object-cover object-top"
+      />
+    </span>
+  )
 
   if (variant === 'mark') {
-    return (
-      <span className="relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 border border-warm-grey/80 shadow-2xs">
-        <img
-          src={logoImg}
-          alt="Edutopia Emblem"
-          className="h-[155%] w-[155%] max-w-none object-cover object-top mix-blend-multiply"
-        />
-      </span>
-    )
+    return <span className={`inline-flex select-none ${className}`}>{emblem}</span>
   }
 
+  // horizontal lockup (default): emblem graphic + gradient wordmark + gold-accented tagline
   return (
-    <span className={`inline-flex items-center gap-2.5 sm:gap-3 select-none group ${className}`}>
-      {/* Official Emblem Frame */}
-      <span className="relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 border border-warm-grey/80 shadow-2xs transition-transform duration-300 group-hover:scale-105">
-        <img
-          src={logoImg}
-          alt="Edutopia Emblem"
-          className="h-[155%] w-[155%] max-w-none object-cover object-top mix-blend-multiply"
-        />
-      </span>
-
-      {/* Logotype + Official Tagline */}
-      <span className="flex flex-col">
+    <span className={`group inline-flex select-none items-center ${isLarge ? 'gap-3' : 'gap-2 sm:gap-2.5'} ${className}`}>
+      <span className="transition-transform duration-300 group-hover:scale-105">{emblem}</span>
+      <span className="flex flex-col leading-none">
         <span
-          className={`font-display font-bold tracking-tight leading-none ${
-            isLarge
-              ? 'text-2xl sm:text-3xl'
-              : isSmall
-              ? 'text-lg'
-              : 'text-[1.35rem] sm:text-[1.5rem]'
-          } ${light ? 'text-white' : 'text-charcoal'}`}
-        >
-          Edutopia<span className="text-emerald">.</span>
-        </span>
-        <span
-          className={`font-display text-[0.62rem] sm:text-[0.68rem] font-bold uppercase tracking-wider mt-0.5 ${
-            light ? 'text-white/70' : 'text-slate'
+          className={`text-gradient font-display font-extrabold tracking-tight ${
+            isLarge ? 'text-[2.1rem] sm:text-[2.6rem]' : isSmall ? 'text-[1.4rem]' : 'text-[1.75rem] sm:text-[2rem]'
           }`}
         >
+          Edutopia
+        </span>
+        <span
+          className={`mt-1 flex items-center gap-2 font-display font-bold uppercase tracking-[0.12em] ${
+            isLarge ? 'text-[0.72rem]' : 'text-[0.58rem] sm:text-[0.64rem]'
+          } text-slate`}
+        >
+          <span className="h-[2px] w-5 rounded-full bg-gradient-to-r from-tangerine to-lime-bright" />
           Upskill · Empower · Stay Relevant
         </span>
       </span>
