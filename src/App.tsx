@@ -1,5 +1,5 @@
 import { LazyMotion, MotionConfig } from 'motion/react'
-import { CursorRing, WhatsAppFab } from './components/Floaters'
+import { BackToTop, CursorRing, WhatsAppFab } from './components/Floaters'
 import { SiteProvider } from './lib/SiteContext'
 import { About } from './sections/About'
 import { Certification } from './sections/Certification'
@@ -10,8 +10,11 @@ import { Faq } from './sections/Faq'
 import { Fees } from './sections/Fees'
 import { Footer, LegalDialogs } from './sections/Footer'
 import { Hero } from './sections/Hero'
+import { Internships } from './sections/Internships'
 import { Journey } from './sections/Journey'
+import { Mentors } from './sections/Mentors'
 import { Navbar } from './sections/Navbar'
+import { Placements } from './sections/Placements'
 import { Why } from './sections/Why'
 
 // Animation features load asynchronously in their own chunk
@@ -36,14 +39,18 @@ export default function App() {
               <About />
               <Why />
               <Courses />
-              <Fees />
-              <Journey />
               <Certification />
+              <Fees />
+              <Mentors />
+              <Journey />
+              <Internships />
+              <Placements />
               <Community />
               <Faq />
               <Contact />
             </main>
             <Footer />
+            <BackToTop />
             <WhatsAppFab />
           </div>
           <LegalDialogs />

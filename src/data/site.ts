@@ -37,17 +37,64 @@ export const SITE = {
   } as Record<string, string>,
 }
 
-export const NAV = [
-  { id: 'top', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'why', label: 'Why Us' },
-  { id: 'courses', label: 'Courses' },
-  { id: 'fees', label: 'Fees' },
-  { id: 'internships', label: 'Internships' },
-  { id: 'certification', label: 'Certification' },
-  { id: 'faq', label: 'FAQs' },
-  { id: 'contact', label: 'Contact' },
-] as const
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  PRIMARY NAVIGATION (nested, dropdown-driven)
+ *  Top level: About · Opportunities · Contact. Home lives on the logo.
+ *  `anchor` is the section a top item scrolls to; groups without their
+ *  own section point at their first child.
+ * ─────────────────────────────────────────────────────────────
+ */
+export type NavLeaf = { id: string; label: string }
+export type NavGroup = NavLeaf & { children?: NavLeaf[] }
+export type NavItem = { label: string; anchor: string; groups: NavGroup[] }
+
+export const NAV: NavItem[] = [
+  {
+    label: 'About',
+    anchor: 'about',
+    groups: [
+      { id: 'why', label: 'Why Us' },
+      {
+        id: 'courses',
+        label: 'Courses',
+        children: [
+          { id: 'certification', label: 'Certificates' },
+          { id: 'fees', label: 'Fees' },
+          { id: 'mentors', label: 'Mentors' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Opportunities',
+    anchor: 'internships',
+    groups: [
+      { id: 'internships', label: 'Internships' },
+      { id: 'placements', label: 'Placements' },
+    ],
+  },
+  {
+    label: 'Contact',
+    anchor: 'contact',
+    groups: [{ id: 'faq', label: 'FAQs' }],
+  },
+]
+
+/** Flat list of every section id the nav can reach, for active-section tracking. */
+export const NAV_SECTION_IDS = [
+  'top',
+  'about',
+  'why',
+  'courses',
+  'certification',
+  'fees',
+  'mentors',
+  'internships',
+  'placements',
+  'contact',
+  'faq',
+]
 
 export function whatsappUrl(text: string): string {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`

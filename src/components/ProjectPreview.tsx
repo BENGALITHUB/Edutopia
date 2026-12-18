@@ -65,13 +65,13 @@ const MOCK: Record<ProjectKind, ReactNode> = {
       <svg viewBox="0 0 200 70" className="w-full flex-1" preserveAspectRatio="none">
         <path
           d="M0 60 C 30 55, 45 40, 70 42 S 110 20, 135 24 S 175 8, 200 6 V 70 H 0 Z"
-          fill="#FF8A3D"
+          fill="#F5B50A"
           fillOpacity="0.15"
         />
         <path
           d="M0 60 C 30 55, 45 40, 70 42 S 110 20, 135 24 S 175 8, 200 6"
           fill="none"
-          stroke="#FF8A3D"
+          stroke="#F5B50A"
           strokeWidth="2.5"
           strokeLinecap="round"
         />
@@ -104,7 +104,7 @@ const MOCK: Record<ProjectKind, ReactNode> = {
         <path
           d="M2 14 C 12 2, 28 2, 36 12 M36 12 l-6 -1 M36 12 l-1 -6"
           fill="none"
-          stroke="#087F5B"
+          stroke="#6D28A9"
           strokeWidth="2"
           strokeLinecap="round"
         />

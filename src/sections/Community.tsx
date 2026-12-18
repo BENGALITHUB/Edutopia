@@ -364,7 +364,7 @@ export function Community() {
                     {TESTIMONIALS.map((item) => (
                       <div
                         key={`g1-${item.id}`}
-                        className="rounded-2xl border border-warm-grey/80 bg-white p-3.5 sm:p-4 shadow-[0_4px_16px_-4px_rgb(8_127_91/0.12)] transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 hover:border-emerald/40"
+                        className="rounded-2xl border border-warm-grey/80 bg-white p-3.5 sm:p-4 shadow-[0_4px_16px_-4px_rgb(109_40_169/0.12)] transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 hover:border-emerald/40"
                       >
                         {/* Top Row: Avatar & Name */}
                         <div className="flex items-center justify-between gap-2">
@@ -422,7 +422,7 @@ export function Community() {
                     {TESTIMONIALS.map((item) => (
                       <div
                         key={`g2-${item.id}`}
-                        className="rounded-2xl border border-warm-grey/80 bg-white p-3.5 sm:p-4 shadow-[0_4px_16px_-4px_rgb(8_127_91/0.12)] transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 hover:border-emerald/40"
+                        className="rounded-2xl border border-warm-grey/80 bg-white p-3.5 sm:p-4 shadow-[0_4px_16px_-4px_rgb(109_40_169/0.12)] transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 hover:border-emerald/40"
                       >
                         {/* Top Row: Avatar & Name */}
                         <div className="flex items-center justify-between gap-2">

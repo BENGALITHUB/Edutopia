@@ -1,24 +1,4 @@
-import {
-  Home,
-  Users,
-  Target,
-  GraduationCap,
-  Briefcase,
-  Award,
-  Mail,
-  BookOpen,
-  Coins,
-  Building,
-  HelpCircle,
-  MapPin,
-  Phone,
-  FileText,
-  ShieldCheck,
-  IndianRupee,
-  FileCheck,
-  Accessibility,
-  ListTree,
-} from 'lucide-react'
+import { MapPin, Phone, Mail, HelpCircle, ArrowUpRight } from 'lucide-react'
 import { Logo } from '../components/Logo'
 import { Modal } from '../components/Modal'
 import { LEGAL } from '../data/content'
@@ -29,34 +9,130 @@ import { onAnchorClick } from '../lib/scroll'
 
 const YEAR = 2026
 
-const QUICK_LINKS = [
-  { id: 'top', label: 'Home', icon: Home },
-  { id: 'about', label: 'About Us', icon: Users },
-  { id: 'about', label: 'Mission & Vision', icon: Target },
-  { id: 'courses', label: 'Courses', icon: GraduationCap },
-  { id: 'internships', label: 'Internship Program', icon: Briefcase },
-  { id: 'certification', label: 'Certification', icon: Award },
-  { id: 'contact', label: 'Contact', icon: Mail },
-  { id: 'sitemap.xml', label: 'Sitemap', icon: ListTree, type: 'external' },
-] as const
+/* ── Link model: in-page anchor, legal modal, or external href ── */
+type FooterLink =
+  | { label: string; id: string; kind?: 'anchor' }
+  | { label: string; legal: LegalId; kind: 'legal' }
+  | { label: string; href: string; kind: 'external' }
 
-const STUDENT_RESOURCES = [
-  { id: 'contact', label: 'Admission Enquiry', icon: GraduationCap, type: 'anchor' },
-  { id: 'courses', label: 'Curriculum', icon: BookOpen, type: 'anchor' },
-  { id: 'fees', label: 'Course Fees', icon: Coins, type: 'anchor' },
-  { id: 'internship', label: 'Internship Policy', icon: Building, type: 'legal' },
-  { id: 'faq', label: 'FAQs', icon: HelpCircle, type: 'anchor' },
-] as const
+type Column = { title: string; links: FooterLink[] }
 
-const LEGAL_ITEMS: { id: LegalId; label: string; icon: typeof FileText }[] = [
-  { id: 'privacy', label: 'Privacy Policy', icon: FileText },
-  { id: 'terms', label: 'Terms & Conditions', icon: ShieldCheck },
-  { id: 'refund', label: 'Refund & Cancellation Policy', icon: IndianRupee },
-  { id: 'internship', label: 'Internship Terms', icon: FileCheck },
-  { id: 'accessibility', label: 'Accessibility', icon: Accessibility },
+/* Primary navigation columns (Preply-style link farm, Edutopia content) */
+const PRIMARY: Column[] = [
+  {
+    title: 'About Us',
+    links: [
+      { label: 'Who We Are', id: 'about' },
+      { label: 'Why Edutopia', id: 'why' },
+      { label: 'How It Works', id: 'why' },
+      { label: 'Our Mentors', id: 'mentors' },
+      { label: 'Student Certification', id: 'certification' },
+      { label: 'Contact Us', id: 'contact' },
+    ],
+  },
+  {
+    title: 'For Students',
+    links: [
+      { label: 'All Courses', id: 'courses' },
+      { label: 'Course Fees', id: 'fees' },
+      { label: 'Admission Enquiry', id: 'contact' },
+      { label: 'Curriculum', id: 'courses' },
+      { label: 'FAQs', id: 'faq' },
+      { label: 'Internship Policy', legal: 'internship', kind: 'legal' },
+    ],
+  },
+  {
+    title: 'Opportunities',
+    links: [
+      { label: 'Internships', id: 'internships' },
+      { label: 'Placements', id: 'placements' },
+      { label: 'Career Counselling', id: 'contact' },
+      { label: 'Certificate Verification', id: 'certification' },
+      { label: 'Internship Terms', legal: 'internship', kind: 'legal' },
+    ],
+  },
+  {
+    title: 'Our Courses',
+    links: [
+      { label: 'AI & Machine Learning', id: 'courses' },
+      { label: 'Full Stack Web Development', id: 'courses' },
+      { label: 'Digital Marketing & SEO', id: 'courses' },
+      { label: 'UI/UX & Graphic Design', id: 'courses' },
+      { label: 'Data Analytics', id: 'courses' },
+    ],
+  },
 ]
 
-/* Custom crisp SVGs for Social Channels matching the reference image */
+/* SEO keyword grid — long-tail, locally targeted, crawlable */
+const SEO_GRID: Column[] = [
+  {
+    title: 'Learn in Kolkata',
+    links: [
+      { label: 'Learn AI in Kolkata', id: 'courses' },
+      { label: 'Learn Web Development in Kolkata', id: 'courses' },
+      { label: 'Learn Digital Marketing in Kolkata', id: 'courses' },
+      { label: 'Learn UI/UX Design in Kolkata', id: 'courses' },
+      { label: 'Learn Data Analytics in Kolkata', id: 'courses' },
+    ],
+  },
+  {
+    title: 'Offline Training',
+    links: [
+      { label: 'Offline AI Course', id: 'courses' },
+      { label: 'Offline Coding Bootcamp', id: 'courses' },
+      { label: 'SEO Training Course', id: 'courses' },
+      { label: 'Graphic Design Course', id: 'courses' },
+      { label: 'Data Analytics Training', id: 'courses' },
+    ],
+  },
+  {
+    title: 'Career & Internships',
+    links: [
+      { label: 'Internship-Oriented Training', id: 'internships' },
+      { label: 'Placement Assistance', id: 'placements' },
+      { label: 'Project-Based Learning', id: 'why' },
+      { label: 'Career Counselling', id: 'contact' },
+      { label: 'Practical Skill Development', id: 'why' },
+    ],
+  },
+]
+
+/* Nearby service areas (local SEO) */
+const AREAS = ['Jadavpur', 'Garia', 'Tollygunge', 'Ballygunge', 'Dhakuria', 'Santoshpur', 'Golpark', 'Gariahat']
+
+const LEGAL_ITEMS: { id: LegalId; label: string }[] = [
+  { id: 'privacy', label: 'Privacy Policy' },
+  { id: 'terms', label: 'Terms & Conditions' },
+  { id: 'refund', label: 'Refund Policy' },
+  { id: 'internship', label: 'Internship Terms' },
+  { id: 'accessibility', label: 'Accessibility' },
+]
+
+/* SiteNavigationElement schema for search + AI answer engines. */
+const NAV_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Edutopia Kolkata — Site Navigation',
+  itemListElement: [
+    ['About', 'about'],
+    ['Why Us', 'why'],
+    ['Courses', 'courses'],
+    ['Certification', 'certification'],
+    ['Course Fees', 'fees'],
+    ['Mentors', 'mentors'],
+    ['Internships', 'internships'],
+    ['Placements', 'placements'],
+    ['FAQs', 'faq'],
+    ['Contact', 'contact'],
+  ].map(([name, id], i) => ({
+    '@type': 'SiteNavigationElement',
+    position: i + 1,
+    name,
+    url: `https://www.edutopiakolkata.com/#${id}`,
+  })),
+}
+
+/* Custom crisp social SVGs */
 function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -66,7 +142,6 @@ function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
     </svg>
   )
 }
-
 function LinkedinIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -76,7 +151,6 @@ function LinkedinIcon({ className = 'h-4 w-4' }: { className?: string }) {
     </svg>
   )
 }
-
 function YoutubeIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -85,12 +159,54 @@ function YoutubeIcon({ className = 'h-4 w-4' }: { className?: string }) {
     </svg>
   )
 }
-
 function FacebookIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
+  )
+}
+
+const LINK_CLASS =
+  'text-[0.98rem] text-slate underline decoration-warm-grey decoration-1 underline-offset-[3px] transition-colors hover:text-emerald hover:decoration-emerald'
+
+/** Renders one footer link as anchor / legal button / external link. */
+function FooterLinkItem({ link, onLegal }: { link: FooterLink; onLegal: (id: LegalId) => void }) {
+  if (link.kind === 'legal') {
+    return (
+      <button type="button" onClick={() => onLegal(link.legal)} className={`${LINK_CLASS} cursor-pointer text-left`}>
+        {link.label}
+      </button>
+    )
+  }
+  if (link.kind === 'external') {
+    return (
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+        {link.label}
+      </a>
+    )
+  }
+  return (
+    <a href={`#${link.id}`} onClick={(e) => onAnchorClick(e, link.id)} className={LINK_CLASS}>
+      {link.label}
+    </a>
+  )
+}
+
+function Column({ col, onLegal }: { col: Column; onLegal: (id: LegalId) => void }) {
+  return (
+    <div>
+      <h4 className="mb-4 font-display text-[0.82rem] font-extrabold uppercase tracking-[0.14em] text-emerald">
+        {col.title}
+      </h4>
+      <ul className="space-y-2.5">
+        {col.links.map((link) => (
+          <li key={link.label}>
+            <FooterLinkItem link={link} onLegal={onLegal} />
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -105,206 +221,160 @@ export function Footer() {
   ]
 
   return (
-    <footer className="relative bg-[#F7F4EE] px-4 py-8 sm:py-12 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        {/* Floating Bento Card */}
-        <div className="relative overflow-hidden rounded-[32px] border border-warm-grey bg-[#FAF8F5] p-6 sm:p-10 shadow-[0_4px_24px_rgba(32,40,32,0.04)] border-b-[4px] border-b-emerald">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 items-start">
-            {/* Column 1: Brand & Tagline */}
-            <div className="lg:col-span-3 flex flex-col items-start">
+    <footer className="relative bg-[#F7F4EE] px-3 py-6 sm:px-5 sm:py-10 lg:px-6">
+      <div className="mx-auto max-w-[1720px]">
+        <div className="relative overflow-hidden rounded-[32px] border border-warm-grey bg-[#FAF8F5] p-6 shadow-[0_8px_40px_-12px_rgba(109,40,169,0.18)] sm:p-10 xl:p-14">
+          {/* Vibrant top accent bar */}
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[5px] bg-gradient-to-r from-emerald via-lime-bright to-tangerine" />
+
+          {/* Brand row */}
+          <div className="flex flex-col gap-6 border-b border-warm-grey pb-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-xl">
               <a
                 href="#top"
                 onClick={(e) => onAnchorClick(e, 'top')}
                 aria-label="Edutopia Kolkata"
-                className="inline-block transition-transform duration-200 hover:scale-102"
+                className="inline-flex"
               >
-                <Logo />
+                <Logo size="lg" />
               </a>
-
-              {/* Serif Tagline with Orange Underline */}
-              <div className="mt-6">
-                <h3 className="font-serif text-[1.65rem] font-bold tracking-tight text-charcoal sm:text-[1.85rem] leading-none">
-                  Learn. Create. Grow.
-                </h3>
-                <span className="block h-[2.5px] w-8 rounded-full bg-tangerine mt-2.5" aria-hidden="true" />
-              </div>
-
-              {/* Description */}
-              <p className="mt-4 text-[0.92rem] leading-relaxed text-slate max-w-[270px]">
-                Empowering Kolkata’s next generation with practical skills, personalized mentorship, accessible education and career-focused learning.
+              <h3 className="mt-5 font-serif text-[1.8rem] font-bold leading-none tracking-tight text-gradient sm:text-[2.05rem]">
+                Learn. Create. Grow.
+              </h3>
+              <p className="mt-4 text-[1.02rem] leading-relaxed text-slate">
+                Kolkata’s offline centre for practical, career-focused training — hands-on courses, mentorship,
+                certification and internships.
               </p>
-
-              {/* Badge Pill */}
-              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald/20 bg-mint px-3.5 py-1.5 text-xs font-semibold text-emerald shadow-2xs">
-                <MapPin size={13} className="shrink-0 text-emerald" />
+            </div>
+            <div className="flex flex-col items-start gap-3 sm:items-end">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald/20 bg-mint px-4 py-2 text-sm font-semibold text-emerald">
+                <MapPin size={14} className="shrink-0" />
                 <span>Offline Practical Centre · Kolkata</span>
               </div>
+              <a href="#contact" onClick={(e) => onAnchorClick(e, 'contact')} className="btn btn-tangerine font-semibold">
+                Book Free Counselling
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Primary link columns */}
+          <div className="grid grid-cols-2 gap-8 border-b border-warm-grey py-10 md:grid-cols-4">
+            {PRIMARY.map((col) => (
+              <Column key={col.title} col={col} onLegal={openLegal} />
+            ))}
+          </div>
+
+          {/* Support · Contacts · Social · Hours */}
+          <div className="grid grid-cols-2 gap-8 border-b border-warm-grey py-10 md:grid-cols-4">
+            <div>
+              <h4 className="mb-4 font-display text-[0.82rem] font-extrabold uppercase tracking-[0.14em] text-emerald">
+                Support
+              </h4>
+              <a href="#contact" onClick={(e) => onAnchorClick(e, 'contact')} className={`inline-flex items-center gap-2 ${LINK_CLASS}`}>
+                <HelpCircle size={16} className="shrink-0 no-underline" />
+                Need any help?
+              </a>
             </div>
 
-            {/* Column 2: Quick Links */}
-            <div className="lg:col-span-2">
-              <h4 className="font-display text-[0.78rem] font-bold uppercase tracking-[0.14em] text-charcoal mb-4">
-                Quick Links
+            <div>
+              <h4 className="mb-4 font-display text-[0.82rem] font-extrabold uppercase tracking-[0.14em] text-emerald">
+                Contacts
               </h4>
-              <ul className="space-y-2.5 text-[0.92rem]">
-                {QUICK_LINKS.map((item) => {
-                  const Icon = item.icon
+              <p className="text-[0.95rem] leading-relaxed text-slate">🇮🇳 India</p>
+              <a
+                href={SITE.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 block text-[0.95rem] leading-relaxed text-slate transition-colors hover:text-emerald"
+              >
+                44, Shyama Pally, Bapuji Nagar, Jadavpur, Kolkata, West Bengal 700032
+              </a>
+              <a
+                href={`https://wa.me/${SITE.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 flex items-center gap-2 text-[0.98rem] font-bold text-charcoal transition-colors hover:text-emerald"
+              >
+                <Phone size={15} className="shrink-0 text-emerald" />
+                {SITE.phone}
+              </a>
+              <a
+                href={`mailto:${SITE.email}`}
+                className="mt-2 flex items-center gap-2 text-[0.98rem] font-bold text-charcoal transition-colors hover:text-emerald"
+              >
+                <Mail size={15} className="shrink-0 text-emerald" />
+                {SITE.email}
+              </a>
+            </div>
+
+            <div>
+              <h4 className="mb-4 font-display text-[0.82rem] font-extrabold uppercase tracking-[0.14em] text-emerald">
+                Follow Us
+              </h4>
+              <ul className="space-y-2.5">
+                {socials.map((s) => {
+                  const Icon = s.icon
                   return (
-                    <li key={item.label}>
+                    <li key={s.name}>
                       <a
-                        href={'type' in item && item.type === 'external' ? '/sitemap.xml' : `#${item.id}`}
-                        onClick={'type' in item && item.type === 'external' ? undefined : (e) => onAnchorClick(e, item.id)}
-                        className="group flex items-center gap-2.5 text-slate hover:text-emerald transition-colors font-medium py-0.5"
-                      >
-                        <Icon size={15} className="shrink-0 text-slate/75 group-hover:text-emerald transition-colors" />
-                        <span>{item.label}</span>
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-
-            {/* Column 3: Student Resources */}
-            <div className="lg:col-span-2">
-              <h4 className="font-display text-[0.78rem] font-bold uppercase tracking-[0.14em] text-charcoal mb-4">
-                Student Resources
-              </h4>
-              <ul className="space-y-2.5 text-[0.92rem]">
-                {STUDENT_RESOURCES.map((item) => {
-                  const Icon = item.icon
-                  if (item.type === 'legal') {
-                    return (
-                      <li key={item.label}>
-                        <button
-                          type="button"
-                          onClick={() => openLegal('internship')}
-                          className="group flex items-center gap-2.5 text-slate hover:text-emerald transition-colors font-medium py-0.5 text-left cursor-pointer"
-                        >
-                          <Icon size={15} className="shrink-0 text-slate/75 group-hover:text-emerald transition-colors" />
-                          <span>{item.label}</span>
-                        </button>
-                      </li>
-                    )
-                  }
-                  return (
-                    <li key={item.label}>
-                      <a
-                        href={`#${item.id}`}
-                        onClick={(e) => onAnchorClick(e, item.id)}
-                        className="group flex items-center gap-2.5 text-slate hover:text-emerald transition-colors font-medium py-0.5"
-                      >
-                        <Icon size={15} className="shrink-0 text-slate/75 group-hover:text-emerald transition-colors" />
-                        <span>{item.label}</span>
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-
-            {/* Column 4: Connect & Social Channels */}
-            <div className="lg:col-span-3">
-              <h4 className="font-display text-[0.78rem] font-bold uppercase tracking-[0.14em] text-charcoal mb-4">
-                Connect
-              </h4>
-
-              {/* Address */}
-              <div className="flex items-start gap-2.5 text-[0.9rem] text-slate">
-                <MapPin size={16} className="shrink-0 text-emerald mt-1" />
-                <a
-                  href={SITE.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="leading-snug hover:text-emerald transition-colors"
-                  title="View on Google Maps"
-                >
-                  44, Shyama Pally, Bapuji Nagar, Jadavpur, Kolkata, West Bengal 700032, India
-                </a>
-              </div>
-
-              {/* Phone / WhatsApp */}
-              <div className="mt-3.5 flex items-start gap-2.5 text-[0.9rem] text-slate">
-                <Phone size={16} className="shrink-0 text-emerald mt-1" />
-                <div>
-                  <span className="block text-xs text-slate">Phone / WhatsApp:</span>
-                  <a
-                    href={`https://wa.me/${SITE.whatsapp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-charcoal hover:text-emerald transition-colors text-[0.95rem]"
-                  >
-                    {SITE.phone}
-                  </a>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="mt-3 flex items-start gap-2.5 text-[0.9rem] text-slate">
-                <Mail size={16} className="shrink-0 text-emerald mt-1" />
-                <div>
-                  <span className="block text-xs text-slate">Email:</span>
-                  <a
-                    href={`mailto:${SITE.email}`}
-                    className="font-bold text-charcoal hover:text-emerald transition-colors text-[0.92rem]"
-                  >
-                    {SITE.email}
-                  </a>
-                </div>
-              </div>
-
-              {/* Social Channels Sub-section */}
-              <div className="mt-6 pt-2">
-                <h5 className="font-display text-[0.72rem] font-bold uppercase tracking-[0.14em] text-charcoal mb-3">
-                  Social Channels
-                </h5>
-                <div className="flex items-center gap-2">
-                  {socials.map((s) => {
-                    const Icon = s.icon
-                    return (
-                      <a
-                        key={s.name}
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Edutopia on ${s.name}`}
-                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF2EC] text-charcoal border border-[#D5E4D8] shadow-2xs hover:bg-emerald hover:text-white hover:border-emerald transition-all duration-200"
+                        className="group inline-flex items-center gap-2.5 text-[0.98rem] text-slate transition-colors hover:text-emerald"
                       >
-                        <Icon className="h-4 w-4" />
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-mint text-charcoal transition-colors group-hover:bg-emerald group-hover:text-white">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        {s.name}
                       </a>
-                    )
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Column 5: Legal & Policy */}
-            <div className="lg:col-span-2">
-              <h4 className="font-display text-[0.78rem] font-bold uppercase tracking-[0.14em] text-charcoal mb-4">
-                Legal &amp; Policy
-              </h4>
-              <ul className="space-y-2.5 text-[0.92rem]">
-                {LEGAL_ITEMS.map((item) => {
-                  const Icon = item.icon
-                  return (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        onClick={() => openLegal(item.id)}
-                        className="group flex items-center gap-2.5 text-slate hover:text-emerald transition-colors font-medium py-0.5 text-left cursor-pointer w-full"
-                      >
-                        <Icon size={15} className="shrink-0 text-slate/75 group-hover:text-emerald transition-colors" />
-                        <span className="leading-tight">{item.label}</span>
-                      </button>
                     </li>
                   )
                 })}
               </ul>
             </div>
+
+            <div>
+              <h4 className="mb-4 font-display text-[0.82rem] font-extrabold uppercase tracking-[0.14em] text-emerald">
+                Centre Hours
+              </h4>
+              <p className="text-[0.95rem] leading-relaxed text-slate">{SITE.hours}</p>
+              <a
+                href={SITE.googleFormsRegistrationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 text-[0.98rem] font-semibold text-emerald hover:text-forest"
+              >
+                Register Now
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          <section className="mt-8" aria-labelledby="footer-map-heading">
-            <h4 id="footer-map-heading" className="mb-3 font-display text-[0.78rem] font-bold uppercase tracking-[0.14em] text-charcoal">
+          {/* ── SEO keyword grid (crawlable, answer-engine friendly) ── */}
+          <section aria-labelledby="footer-seo-heading" className="border-b border-warm-grey py-10">
+            <h4 id="footer-seo-heading" className="mb-6 font-display text-[1.15rem] font-extrabold text-charcoal sm:text-[1.3rem]">
+              Offline Skill Training &amp; Internship Centre in <span className="text-gradient">Kolkata</span>
+            </h4>
+            <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+              {SEO_GRID.map((col) => (
+                <Column key={col.title} col={col} onLegal={openLegal} />
+              ))}
+              <div>
+                <h4 className="mb-4 font-display text-[0.82rem] font-extrabold uppercase tracking-[0.14em] text-emerald">
+                  Areas We Serve
+                </h4>
+                <p className="text-[0.95rem] leading-relaxed text-slate">
+                  {AREAS.join(' · ')} and the wider Kolkata &amp; South 24 Parganas region.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Find us map */}
+          <section className="py-10" aria-labelledby="footer-map-heading">
+            <h4 id="footer-map-heading" className="mb-3 font-display text-[0.82rem] font-extrabold uppercase tracking-[0.14em] text-emerald">
               Find Us
             </h4>
             <iframe
@@ -317,19 +387,27 @@ export function Footer() {
             />
           </section>
 
-          {/* Card Bottom Bar */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between border-t border-warm-grey pt-5 text-xs sm:text-sm text-slate gap-3">
-            <p>© {YEAR} Edutopia. All rights reserved.</p>
-
-            <div className="flex items-center gap-3">
-              <span className="hidden sm:inline text-tangerine font-light">|</span>
-              <p className="font-serif italic text-charcoal/85 text-[0.92rem]">
-                Build skills today. Create opportunities tomorrow.
-              </p>
-            </div>
+          {/* Bottom bar */}
+          <div className="flex flex-col gap-4 border-t border-warm-grey pt-6 lg:flex-row lg:items-center lg:justify-between">
+            <p className="text-sm text-slate">© {YEAR} Edutopia Kolkata. All rights reserved.</p>
+            <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              {LEGAL_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => openLegal(item.id)}
+                  className="text-sm text-slate transition-colors hover:text-emerald"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
           </div>
         </div>
       </div>
+
+      {/* SEO / AIO structured navigation data */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(NAV_SCHEMA) }} />
 
       {/* Accessible Legal Dialogs Modal */}
       <LegalDialogs />
@@ -378,11 +456,7 @@ export function LegalDialogs() {
           {doc.outro ? <p className="mt-6 font-medium text-charcoal">{doc.outro}</p> : null}
 
           <div className="mt-8 border-t border-warm-grey pt-5 flex justify-end">
-            <button
-              type="button"
-              onClick={closeLegal}
-              className="btn btn-emerald font-semibold"
-            >
+            <button type="button" onClick={closeLegal} className="btn btn-emerald font-semibold">
               Close document
             </button>
           </div>
